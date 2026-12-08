@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наталья — тренер по конному спорту</title>
+<meta name="description" content="Наталья — тренер по конному спорту. Выездка, конкур, троеборье, молодые лошади. Индивидуальные тренировки и подготовка к стартам.">
+
+<!--
+  ФОТОГРАФИИ — замените пути на свои файлы:
+  img/hero.jpg, img/achievement-1..4.jpg, img/tech-1..6.jpg
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ПЕРЕМЕННЫЕ И БАЗА
+============================================================ */
+:root{
+  --green:#2E4A2E;
+  --green-2:#4A6B3A;
+  --green-deep:#1F3320;
+  --green-ink:#16241A;
+  --cream:#FCECD8;
+  --cream-2:#F6E2C8;
+  --paper:#FFF9EF;
+  --brown:#6E3511;
+  --bronze:#B08D57;
+  --bronze-dark:#8A6A3F;
+  --gold:#C9A227;
+  --sage:#91AC67;
+  --sage-light:#D4E0C8;
+  --serif:"Playfair Display","Georgia",serif;
+  --sans:"Manrope","Segoe UI",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--green);
+  background:var(--cream);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--green-deep)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--cream-2)}
+::-webkit-scrollbar-thumb{background:var(--bronze);border-radius:6px;border:2px solid var(--cream-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* Плёночное зерно поверх всего */
+body::after{
+  content:"";position:fixed;inset:0;z-index:4000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   ПРЕЛОАДЕР
+============================================================ */
+.preloader{
+  position:fixed;inset:0;z-index:6000;background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+.preloader.is-done{opacity:0;visibility:hidden}
+.preloader__mono{
+  width:86px;height:86px;border-radius:50%;
+  border:2px solid var(--bronze);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--brown);
+  position:relative;animation:monoPulse 1.4s ease-in-out infinite;
+}
+.preloader__mono::before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1px dashed var(--sage);animation:spinSlow 9s linear infinite;
+}
+@keyframes monoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.preloader__bar{width:180px;height:2px;background:rgba(110,53,17,.18);overflow:hidden;border-radius:2px}
+.preloader__bar span{display:block;height:100%;width:40%;background:var(--gold);border-radius:2px;animation:loadSlide 1.1s ease-in-out infinite}
+@keyframes loadSlide{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+.preloader__caption{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+
+/* ============================================================
+   ПРОГРЕСС ПРОСМОТРА + КУРСОР
+============================================================ */
+.progress{position:fixed;top:0;left:0;width:0;height:3px;z-index:520;
+  background:linear-gradient(90deg,var(--gold),var(--bronze));
+  box-shadow:0 0 8px rgba(201,162,39,.6);
+}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:5000;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.cursor-dot{width:7px;height:7px;background:var(--gold)}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(176,141,87,.8);transition:width .2s,height .2s,border-color .2s}
+body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{display:block}
+body.has-cursor.is-cursor-hover .cursor-ring{width:58px;height:58px;border-color:var(--gold)}
+
+/* ============================================================
+   ШАПКА
+============================================================ */
+.header{
+  position:fixed;top:0;left:0;width:100%;z-index:500;
+  background:rgba(31,51,32,.66);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,162,39,.25);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+.header.is-scrolled{background:rgba(22,36,26,.92);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.header__container{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1320px;margin:0 auto;padding:0 6vw;height:74px;
+}
+.header__logo{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  color:var(--cream);font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.15;
+}
+.header__logo small{display:block;font-family:var(--sans);font-weight:600;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+.header__logo svg{width:34px;height:34px;color:var(--gold);flex:none}
+.header__list{display:flex;align-items:center;gap:26px;list-style:none}
+.header__link{
+  color:var(--sage-light);text-decoration:none;font-size:.92rem;font-weight:600;
+  letter-spacing:.02em;position:relative;transition:color .2s ease;
+}
+.header__link::after{
+  content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+.header__link:hover{color:var(--cream)}
+.header__link:hover::after{transform:scaleX(1)}
+.header__link--btn{
+  padding:10px 20px;background:var(--gold);color:var(--green-deep)!important;border-radius:6px;
+  font-weight:800;transition:transform .15s ease,background .2s ease;
+}
+.header__link--btn::after{display:none}
+.header__link--btn:hover{background:var(--cream);transform:translateY(-2px)}
+.header__burger{
+  display:none;flex-direction:column;justify-content:space-around;
+  width:30px;height:24px;background:transparent;border:none;cursor:pointer;z-index:60;
+}
+.header__burger span{display:block;width:100%;height:3px;background:var(--cream);border-radius:3px;transition:all .3s linear;transform-origin:1px}
+.header__burger.is-active span:nth-child(1){transform:rotate(45deg)}
+.header__burger.is-active span:nth-child(2){opacity:0;transform:translateX(20px)}
+.header__burger.is-active span:nth-child(3){transform:rotate(-45deg)}
+
+/* ============================================================
+   ОБЩИЕ КОМПОНЕНТЫ
+============================================================ */
+.section{padding:110px 6vw;position:relative;scroll-margin-top:96px}
+.wrap{max-width:1320px;margin:0 auto;position:relative;z-index:1}
+.section-head{margin-bottom:44px}
+.section-head--center{text-align:center;max-width:780px;margin-left:auto;margin-right:auto}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brown);margin-bottom:16px;
+}
+.section-eyebrow::before,.section-eyebrow--line::after{content:"";width:38px;height:1px;background:var(--bronze)}
+.section-eyebrow--light{color:var(--gold)}
+.section-eyebrow--light::before,.section-eyebrow--light.section-eyebrow--line::after{background:var(--gold)}
+.section-title{
+  font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.9rem);
+  line-height:1.14;font-weight:700;color:var(--green);margin-bottom:14px;
+}
+.section-title em{font-style:italic;color:var(--brown)}
+.section-title--light{color:var(--cream)}
+.section-title--light em{color:var(--gold)}
+.section-subtitle{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--green-2);margin:0}
+.section-subtitle--light{color:var(--sage-light)}
+
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:8px;border:none;cursor:pointer;
+  font-family:var(--sans);font-weight:700;font-size:.98rem;text-decoration:none;
+  overflow:hidden;transition:transform .18s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+}
+.btn::after{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);transition:left .5s ease;
+}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-3px)}
+.btn--cream{background:var(--cream);color:var(--green-deep);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.btn--cream:hover{background:#fff}
+.btn--green{background:var(--green);color:var(--cream);box-shadow:0 10px 24px rgba(46,74,46,.3)}
+.btn--green:hover{background:var(--green-deep)}
+.btn--gold{background:linear-gradient(135deg,#D4AF37,var(--bronze-dark));color:#fff;box-shadow:0 12px 26px rgba(138,106,63,.4)}
+.btn--brown{background:var(--brown);color:var(--cream)}
+.btn--brown:hover{background:var(--green)}
+.btn--ghost{border:1.5px solid rgba(252,236,216,.55);color:var(--cream);background:transparent}
+.btn--ghost:hover{background:rgba(252,236,216,.12)}
+
+.chip{
+  display:inline-block;padding:6px 14px;border-radius:999px;
+  font-size:.75rem;font-weight:700;letter-spacing:.06em;
+  background:var(--paper);color:var(--brown);border:1px solid rgba(110,53,17,.22);
+}
+
+/* Большое фоновое слово */
+.bg-word{
+  position:absolute;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--serif);font-weight:700;line-height:1;white-space:nowrap;
+  font-size:clamp(5rem,15vw,13rem);letter-spacing:.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(46,74,46,.10);
+}
+
+/* Блок с фото (подложка видна, если фото не загрузилось) */
+.media{position:relative;overflow:hidden;background:linear-gradient(135deg,#E9DCC0,#D9E0C4)}
+.media__ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(110,53,17,.22)}
+.media__ph svg{width:60px;height:60px}
+.media img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.media:hover img{transform:scale(1.04)}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;
+  min-height:100vh;padding:150px 6vw 175px;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(201,162,39,.14),transparent 42%),
+    linear-gradient(135deg,var(--green-deep) 0%,var(--green) 55%,var(--green-2) 100%);
+  color:var(--cream);
+}
+.hero .bg-word{top:8%;right:-2%;-webkit-text-stroke-color:rgba(252,236,216,.07)}
+.hero__content{position:relative;z-index:3}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.78rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;
+}
+.hero__eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+.hero__title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.08;margin-bottom:8px;color:var(--cream);
+}
+.hero__title-line{
+  display:block;font-size:clamp(1.15rem,2.2vw,1.7rem);font-weight:500;font-style:italic;
+  color:var(--sage);margin-top:12px;letter-spacing:.02em;
+}
+.hero__subtitle{
+  font-size:clamp(1.1rem,1.9vw,1.35rem);color:var(--sage-light);
+  margin:20px 0 14px;max-width:560px;
+}
+.hero__text{max-width:560px;color:#C8D4B8;margin-bottom:18px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.hero__facts .chip{background:rgba(252,236,216,.08);color:var(--cream);border-color:rgba(201,162,39,.4)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:16px}
+
+.hero__media{position:relative;justify-self:end;width:100%;max-width:460px;z-index:2}
+.hero__arch{
+  position:absolute;inset:-26px -26px auto -26px;height:120%;
+  border:1px solid rgba(201,162,39,.35);border-radius:300px 300px 12px 12px;
+  pointer-events:none;
+}
+.hero__tilt{position:relative;transition:transform .18s ease-out;will-change:transform}
+.hero__photo{
+  position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  border:4px solid var(--sage);box-shadow:0 26px 60px rgba(0,0,0,.4);
+  background:linear-gradient(135deg,#3A5A38,#5B7A48);
+}
+.hero__photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero__photo .media__ph{color:rgba(252,236,216,.3)}
+.hero__photo .media__ph svg{width:90px;height:90px}
+.hero__shine{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 60%);
+  transform:translateX(-120%);transition:transform .8s ease;z-index:2;
+}
+.hero__tilt:hover .hero__shine{transform:translateX(120%)}
+.hero__badge-float{
+  position:absolute;bottom:18px;left:18px;z-index:4;
+  display:inline-flex;align-items:center;gap:9px;padding:9px 16px;
+  background:rgba(31,51,32,.9);backdrop-filter:blur(6px);
+  color:var(--cream);border:1px solid var(--gold);border-radius:999px;
+  font-size:.8rem;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+.hero__badge-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.25)}
+
+/* Вращающаяся печать */
+.stamp{
+  position:absolute;top:-44px;right:-30px;width:118px;height:118px;z-index:5;
+  animation:spinSlow 18s linear infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));
+}
+.stamp text{font-size:11.5px;font-weight:700;letter-spacing:2.6px;fill:var(--gold);text-transform:uppercase;font-family:var(--sans)}
+.stamp__core{fill:none;stroke:var(--gold);stroke-width:1}
+
+.hero__scroll-hint{
+  position:absolute;left:6vw;bottom:172px;z-index:4;
+  display:flex;align-items:center;gap:12px;
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);
+}
+.hero__scroll-hint span{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+.hero__scroll-hint span::after{content:"";position:absolute;top:-10px;left:0;width:1px;height:12px;background:var(--cream);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{to{transform:translateY(60px)}}
+
+/* Дорожка с барьерами */
+.hero__track{position:absolute;left:0;right:0;bottom:0;height:145px;pointer-events:none;z-index:2}
+.hero__ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--green-ink);border-top:2px solid var(--sage)}
+.obstacle{position:absolute;bottom:22px;transform:translateX(-50%)}
+.obstacle--vertical{display:flex;align-items:flex-end;gap:3px;height:46px}
+.obstacle__post{width:4px;height:46px;background:var(--cream);border-radius:2px 2px 0 0}
+.obstacle__rails{display:flex;flex-direction:column;justify-content:space-between;height:36px;width:14px;padding-bottom:4px}
+.obstacle__rails span{display:block;height:4px;background:repeating-linear-gradient(90deg,var(--cream) 0 4px,var(--brown) 4px 8px);border-radius:2px}
+.obstacle--oxer{display:flex;align-items:flex-end;gap:2px;height:52px}
+.obstacle__post--back{height:52px}
+.obstacle__rails--back{height:42px}
+.obstacle__bush{position:absolute;bottom:0;left:4px;right:4px;height:16px;background:var(--sage);border-radius:8px 8px 0 0;border-top:2px solid var(--sage-light)}
+.obstacle--wall{width:34px;height:42px;display:flex;flex-direction:column;align-items:center}
+.obstacle__wall-top{width:38px;height:5px;background:var(--cream);border-radius:2px;margin-bottom:2px}
+.obstacle__wall-body{width:32px;height:35px;background:linear-gradient(180deg,#8C471C,var(--brown));border:1px solid #D4C4B0;border-bottom:none;border-radius:3px 3px 0 0}
+
+.rider-runner{position:absolute;bottom:20px;left:0;width:112px;height:82px;will-change:transform}
+.rider-runner__jump,.rider-runner__pitch{width:100%;height:100%;will-change:transform}
+.horse-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.leg{transform-box:fill-box;transform-origin:top center}
+.leg--front-near{animation:gallopFront .65s ease-in-out infinite}
+.leg--front-far{animation:gallopFront .65s ease-in-out infinite -.16s}
+.leg--back-near{animation:gallopBack .65s ease-in-out infinite -.32s}
+.leg--back-far{animation:gallopBack .65s ease-in-out infinite -.48s}
+.horse-tail{transform-box:fill-box;transform-origin:top right;animation:tailSway .65s ease-in-out infinite}
+.rider-runner.is-jumping .leg--front-near,
+.rider-runner.is-jumping .leg--front-far{animation:none;transform:rotate(-42deg)}
+.rider-runner.is-jumping .leg--back-near,
+.rider-runner.is-jumping .leg--back-far{animation:none;transform:rotate(34deg)}
+@keyframes gallopFront{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(22deg)}}
+@keyframes gallopBack{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-22deg)}}
+@keyframes tailSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(10deg)}}
+
+/* ============================================================
+   ФРИЗ (бегущая лента)
+============================================================ */
+.frieze{
+  overflow:hidden;background:var(--green-deep);
+  border-top:1px solid rgba(201,162,39,.4);border-bottom:1px solid rgba(201,162,39,.4);
+  padding:16px 0;
+}
+.frieze__track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.frieze:hover .frieze__track{animation-play-state:paused}
+.frieze__group{display:flex;align-items:center}
+.frieze__item{
+  display:flex;align-items:center;gap:26px;padding-right:26px;
+  font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--sage-light);white-space:nowrap;
+}
+.frieze__item::after{content:"✦";color:var(--gold);font-size:.8rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   ОБО МНЕ
+============================================================ */
+.about{background:var(--cream);overflow:hidden}
+.about .bg-word{bottom:4%;left:-3%}
+.about__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.about__quote{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.4;color:var(--green);
+  border-left:3px solid var(--gold);padding-left:26px;margin:26px 0;
+}
+.about__quote small{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin-top:12px}
+.about__text{color:var(--green-2);margin-bottom:14px;max-width:600px}
+.about__principles{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.vitrines{display:flex;flex-direction:column;gap:20px}
+.vitrine{
+  display:flex;align-items:center;gap:22px;
+  background:var(--paper);border:1px solid rgba(176,141,87,.45);border-radius:10px;
+  padding:22px 26px;box-shadow:0 14px 34px rgba(110,53,17,.1),inset 0 0 0 5px rgba(255,255,255,.6);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.vitrine:hover{transform:translateX(8px);box-shadow:0 18px 40px rgba(110,53,17,.16)}
+.vitrine__num{
+  font-family:var(--serif);font-size:3.2rem;font-weight:700;line-height:1;color:var(--brown);
+  min-width:86px;text-align:center;
+}
+.vitrine__label{font-weight:800;color:var(--green);line-height:1.3}
+.vitrine__label small{display:block;font-weight:500;color:var(--green-2);font-size:.85rem;margin-top:3px}
+
+/* ============================================================
+   УСЛУГИ
+============================================================ */
+.services{
+  background:
+    radial-gradient(circle at 92% 10%,rgba(145,172,103,.22),transparent 38%),
+    linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+}
+.services .bg-word{top:60px;right:-2%;-webkit-text-stroke-color:rgba(110,53,17,.08)}
+.services__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.services__heading-group{max-width:600px}
+
+.quiz-box{
+  background:rgba(255,249,239,.85);border:1px solid rgba(110,53,17,.2);border-radius:14px;
+  padding:16px 18px;box-shadow:0 10px 28px rgba(46,74,46,.08);
+}
+.quiz-box__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.quiz-box__title{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.quiz-reset{background:none;border:none;color:var(--green);font-family:inherit;font-size:.78rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 4px}
+.quiz-reset:hover{color:var(--brown)}
+.quiz-bar{display:flex;flex-wrap:wrap;gap:10px}
+.quiz-pill{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border-radius:999px;
+  border:1.5px solid var(--bronze);background:var(--paper);color:var(--green);
+  font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+  transition:transform .18s ease,background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.quiz-pill__num{
+  font-size:.68rem;font-weight:800;color:var(--brown);background:var(--cream-2);
+  padding:2px 7px;border-radius:999px;border:1px solid rgba(110,53,17,.2);
+}
+.quiz-pill:hover{background:#EDF2E2;transform:translateY(-2px);box-shadow:0 8px 16px rgba(46,74,46,.12)}
+.quiz-pill.is-active{background:var(--green);color:var(--cream);border-color:var(--green);box-shadow:0 10px 22px rgba(46,74,46,.28)}
+.quiz-pill.is-active .quiz-pill__num{background:var(--gold);color:var(--green-deep);border-color:transparent}
+
+.quiz-hint{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--paper);border:1px solid var(--bronze);border-left:6px solid var(--gold);
+  border-radius:12px;padding:16px 24px;margin-bottom:34px;
+  color:var(--green);font-size:.96rem;box-shadow:0 12px 28px rgba(46,74,46,.1);
+}
+.quiz-hint[hidden]{display:none}
+.quiz-hint__link{color:var(--brown);font-weight:800;text-decoration:none;white-space:nowrap;border-bottom:1px dashed var(--brown)}
+.quiz-hint__link:hover{color:var(--gold);border-color:var(--gold)}
+
+.services__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.service-card{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--paper);border-radius:14px;
+  padding:28px 26px 26px;
+  border:1px solid rgba(46,74,46,.12);border-left:6px solid var(--sage);
+  box-shadow:0 12px 32px rgba(46,74,46,.1);
+  transition:transform .28s ease,box-shadow .28s ease,opacity .28s ease,border-color .28s ease;
+}
+.service-card:nth-child(2){border-left-color:var(--brown)}
+.service-card:nth-child(3){border-left-color:var(--green-2)}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 22px 46px rgba(46,74,46,.18)}
+.service-card.is-highlighted{transform:translateY(-8px);border-color:var(--gold);border-left-color:var(--gold);box-shadow:0 24px 48px rgba(110,53,17,.22)}
+.service-card.is-dimmed{opacity:.4;transform:scale(.98)}
+.service-card__badge{
+  display:inline-block;align-self:flex-start;
+  font-size:.74rem;font-weight:800;letter-spacing:.06em;
+  background:var(--cream);color:var(--brown);
+  padding:5px 13px;border-radius:999px;margin-bottom:16px;
+  border:1px solid rgba(110,53,17,.18);
+}
+.service-card__title{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--green);margin-bottom:10px;line-height:1.25}
+.service-card__text{font-size:.95rem;color:var(--green-2);margin-bottom:20px;flex:1}
+.service-card__tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:22px}
+.service-card__tags li{
+  font-size:.72rem;font-weight:700;letter-spacing:.05em;
+  background:var(--cream);color:var(--brown);padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(110,53,17,.18);
+}
+.service-card__cta{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  font-weight:800;font-size:.92rem;color:var(--brown);text-decoration:none;
+  border-bottom:2px solid var(--gold);padding-bottom:3px;transition:color .2s,gap .2s;
+}
+.service-card__cta:hover{color:var(--gold);gap:14px}
+
+/* ============================================================
+   ДОСТИЖЕНИЯ
+============================================================ */
+.achievements{
+  background:
+    radial-gradient(circle at 12% 20%,rgba(201,162,39,.1),transparent 40%),
+    linear-gradient(135deg,var(--green-deep) 0%,var(--green) 60%,#3A5A38 100%);
+  color:var(--cream);overflow:hidden;
+}
+.achievements .bg-word{top:30px;left:50%;transform:translateX(-50%);-webkit-text-stroke-color:rgba(252,236,216,.06)}
+.achievements__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:stretch}
+.achievement-card{
+  display:flex;flex-direction:column;
+  background:var(--cream);border-radius:14px;overflow:hidden;
+  border:2px solid var(--sage);box-shadow:0 14px 34px rgba(0,0,0,.35);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.achievement-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.achievement-card__media{position:relative;height:200px}
+.achievement-card__stat{
+  position:absolute;top:12px;right:12px;z-index:3;
+  padding:5px 13px;background:rgba(22,36,26,.92);color:var(--gold);
+  border:1px solid var(--gold);border-radius:999px;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;
+}
+.achievement-card__body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px 26px;flex:1}
+.achievement-card__title{font-family:var(--serif);font-size:1.15rem;color:var(--green);margin-bottom:10px;line-height:1.3}
+.achievement-card__text{font-size:.86rem;color:var(--green-2);margin-bottom:18px;flex:1}
+.achievement-card__btn{
+  display:inline-block;padding:10px 22px;border-radius:8px;
+  background:var(--brown);color:var(--cream);font-weight:700;font-size:.88rem;text-decoration:none;
+  transition:background .2s,transform .15s;
+}
+.achievement-card__btn:hover{background:var(--green);transform:translateY(-2px)}
+
+/* ============================================================
+   ПУТЬ ВСАДНИКА
+============================================================ */
+.route{background:var(--paper);overflow:hidden}
+.route .bg-word{bottom:0;right:-4%;-webkit-text-stroke-color:rgba(46,74,46,.08)}
+.route__svg{display:block;width:100%;height:auto;margin:10px 0 6px}
+.route__path-base{fill:none;stroke:rgba(176,141,87,.35);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
+.route__path{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 3px 6px rgba(201,162,39,.4))}
+.station circle{fill:var(--cream);stroke:var(--bronze);stroke-width:2;transition:fill .4s,stroke .4s}
+.station text{font-family:var(--serif);font-weight:700;font-size:22px;fill:var(--brown);text-anchor:middle;transition:fill .4s}
+.station.is-passed circle{fill:var(--green);stroke:var(--gold)}
+.station.is-passed text{fill:var(--cream)}
+.route__label{font-size:12px;letter-spacing:3px;text-transform:uppercase;fill:var(--bronze-dark);font-weight:700;text-anchor:middle;font-family:var(--sans)}
+.route__cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:26px}
+.route__card{
+  background:var(--cream);border:1px solid rgba(176,141,87,.4);border-radius:10px;
+  padding:24px 22px;transition:border-color .3s,box-shadow .3s,transform .3s;position:relative;
+}
+.route__card::before{
+  content:attr(data-step);position:absolute;top:-16px;left:20px;
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1.5px solid var(--bronze);color:var(--brown);
+  font-family:var(--serif);font-weight:700;font-size:.95rem;transition:all .3s;
+}
+.route__card.is-passed{border-color:var(--gold);box-shadow:0 14px 30px rgba(201,162,39,.16);transform:translateY(-4px)}
+.route__card.is-passed::before{background:var(--green);border-color:var(--gold);color:var(--gold)}
+.route__card h3{font-family:var(--serif);font-size:1.15rem;color:var(--green);margin:10px 0 8px}
+.route__card p{font-size:.88rem;color:var(--green-2)}
+
+/* ============================================================
+   МЕТОДИКИ
+============================================================ */
+.tech{
+  background:
+    radial-gradient(circle at 14% 16%,rgba(145,172,103,.22),transparent 40%),
+    radial-gradient(circle at 86% 84%,rgba(110,53,17,.12),transparent 42%),
+    linear-gradient(180deg,var(--cream-2) 0%,var(--cream) 55%,#F3DEC2 100%);
+}
+.tech::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(-45deg,rgba(46,74,46,.03) 0 1px,transparent 1px 22px);
+}
+.tech__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tech-card{
+  display:flex;flex-direction:column;
+  background:rgba(255,249,239,.92);backdrop-filter:blur(5px);
+  border:1px solid rgba(46,74,46,.12);border-left:6px solid var(--sage);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 12px 30px rgba(46,74,46,.09);
+  transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease;
+}
+.tech-card:nth-child(even){border-left-color:var(--brown)}
+.tech-card:hover{transform:translateY(-7px);box-shadow:0 20px 44px rgba(46,74,46,.16);border-left-color:var(--gold)}
+.tech-card__media{position:relative;height:190px}
+.tech-card__tag{
+  position:absolute;top:12px;left:12px;z-index:3;
+  padding:5px 12px;background:rgba(22,36,26,.9);color:var(--cream);
+  border:1px solid rgba(201,162,39,.6);border-radius:999px;
+  font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+.tech-card__body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.tech-card__title{font-family:var(--serif);font-size:1.3rem;color:var(--green)}
+.tech-card__text{font-size:.92rem;color:var(--green-2);flex:1}
+
+/* ============================================================
+   КОНТАКТЫ
+============================================================ */
+.contacts{background:var(--cream);overflow:hidden}
+.contacts .bg-word{top:20px;left:-3%;-webkit-text-stroke-color:rgba(110,53,17,.07)}
+.contacts__grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact-card{
+  position:relative;background:var(--paper);
+  border:1.5px solid var(--bronze);border-radius:14px;padding:34px 32px;
+  box-shadow:0 20px 46px rgba(110,53,17,.14);
+}
+.contact-card__head{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  border-bottom:1.5px solid rgba(176,141,87,.4);padding-bottom:16px;margin-bottom:20px;
+}
+.contact-card__title{font-family:var(--serif);font-size:1.35rem;color:var(--brown)}
+.contact-card__note-top{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-dark)}
+.contact-list{list-style:none;margin-bottom:20px}
+.contact-list__item{padding:13px 0;border-bottom:1px solid rgba(176,141,87,.3)}
+.contact-list__item:last-child{border-bottom:none}
+.contact-list__label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-dark);margin-bottom:3px}
+.contact-list__row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.contact-list__value{color:var(--green);font-weight:700;text-decoration:none;transition:color .2s}
+.contact-list__value:hover{color:var(--gold)}
+.copy-btn{
+  padding:6px 12px;font-size:.74rem;font-weight:700;font-family:inherit;
+  color:var(--brown);background:var(--cream);border:1px solid var(--bronze);
+  border-radius:6px;cursor:pointer;transition:all .18s ease;
+}
+.copy-btn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.contact-card__note{font-size:.82rem;color:var(--green-2);font-style:italic}
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО
+============================================================ */
+.modal{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;z-index:1000;
+}
+.modal:target,.modal.is-open{opacity:1;visibility:visible}
+.modal__overlay{position:absolute;inset:0;background:rgba(22,36,26,.78);backdrop-filter:blur(5px)}
+.modal__window{
+  position:relative;z-index:1;width:100%;max-width:430px;
+  background:var(--cream);color:var(--green);border-radius:14px;
+  padding:36px 30px 30px;box-shadow:0 34px 90px rgba(0,0,0,.45);
+  border:2px solid var(--bronze);
+  transform:translateY(14px);transition:transform .3s ease;
+}
+.modal.is-open .modal__window{transform:translateY(0)}
+.modal__title{font-family:var(--serif);font-size:1.6rem;margin-bottom:6px;color:var(--brown)}
+.modal__subtitle{color:var(--green-2);margin-bottom:20px;font-size:.95rem}
+.modal__topic-box{
+  background:var(--sage-light);border-left:4px solid var(--green);
+  padding:11px 15px;border-radius:6px;margin-bottom:18px;font-size:.88rem;color:var(--green);
+}
+.modal__topic-box strong{display:block;color:var(--brown);margin-top:2px}
+.modal__close{
+  position:absolute;top:12px;right:18px;font-size:1.9rem;line-height:1;
+  color:var(--brown);text-decoration:none;transition:color .2s,transform .2s;
+}
+.modal__close:hover{color:var(--gold);transform:rotate(90deg)}
+.modal__btn{display:block;text-align:center}
+
+/* ============================================================
+   ФУТЕР
+============================================================ */
+.footer{
+  background:var(--green-ink);color:var(--sage-light);
+  padding:70px 6vw 34px;border-top:1px solid rgba(201,162,39,.3);
+}
+.footer__grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px;
+  max-width:1320px;margin:0 auto 44px;
+}
+.footer__logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--cream);text-decoration:none}
+.footer__logo svg{width:36px;height:36px;color:var(--gold)}
+.footer__tagline{font-size:.9rem;margin-top:14px;max-width:340px;color:#8FA483;font-style:italic}
+.footer__h{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.footer__list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer__list a{color:var(--sage-light);text-decoration:none;font-size:.92rem;transition:color .2s,padding-left .2s}
+.footer__list a:hover{color:var(--gold);padding-left:6px}
+.footer__bottom{
+  max-width:1320px;margin:0 auto;padding-top:24px;
+  border-top:1px solid rgba(145,172,103,.2);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  font-size:.8rem;color:#8FA483;
+}
+.footer__top{
+  display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-weight:700;
+  transition:transform .2s;
+}
+.footer__top:hover{transform:translateY(-3px)}
+
+/* ============================================================
+   TOAST
+============================================================ */
+.toast{
+  position:fixed;right:24px;bottom:24px;padding:13px 20px;
+  background:var(--green-deep);color:var(--cream);border:1px solid var(--gold);
+  border-radius:10px;font-size:.9rem;font-weight:600;box-shadow:0 14px 32px rgba(0,0,0,.3);
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:1100;
+}
+.toast.is-visible{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
+============================================================ */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+[data-reveal].is-visible{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   АДАПТИВ
+============================================================ */
+@media (max-width:1180px){
+  .achievements__grid{grid-template-columns:repeat(2,1fr)}
+  .services__grid{grid-template-columns:1fr 1fr}
+  .tech__grid{grid-template-columns:1fr 1fr}
+  .route__cards{grid-template-columns:repeat(2,1fr);row-gap:36px}
+}
+@media (max-width:900px){
+  .section{padding:80px 6vw}
+  .hero{grid-template-columns:1fr;align-items:start;gap:56px;padding-top:130px;text-align:center}
+  .hero__eyebrow,.hero__actions,.hero__facts{justify-content:center}
+  .hero__media{justify-self:center;margin-top:10px}
+  .hero__scroll-hint{display:none}
+  .about__grid,.contacts__grid{grid-template-columns:1fr;gap:44px}
+  .route__svg{display:none}
+  .route__cards{grid-template-columns:1fr;max-width:520px;margin:0 auto;gap:30px;padding-left:6px}
+  .route__cards::before{
+    content:"";position:absolute;left:21px;top:16px;bottom:16px;width:2px;
+    background:repeating-linear-gradient(var(--bronze) 0 6px,transparent 6px 12px);
+  }
+  .route__card{margin-left:44px}
+  .route__card::before{left:-40px}
+  .footer__grid{grid-template-columns:1fr;gap:34px}
+}
+@media (max-width:860px){
+  .header__container{height:66px}
+  .header__burger{display:flex}
+  .header__nav{
+    position:absolute;top:66px;left:0;width:100%;
+    background:var(--green-ink);padding:22px 0;box-shadow:0 14px 26px rgba(0,0,0,.35);
+    clip-path:polygon(0 0,100% 0,100% 0,0 0);transition:clip-path .4s ease-in-out;pointer-events:none;
+  }
+  .header__nav.is-open{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);pointer-events:all}
+  .header__list{flex-direction:column;gap:16px}
+  .header__link{font-size:1.05rem;display:block;padding:5px 0}
+  .header__link::after{display:none}
+}
+@media (max-width:640px){
+  .services__grid,.tech__grid,.achievements__grid{grid-template-columns:1fr}
+  .route__cards{grid-template-columns:1fr}
+  .stamp{width:92px;height:92px;top:-30px;right:-12px}
+  .vitrine{flex-direction:column;text-align:center;gap:10px}
+}
+
+/* Уважение к reduced-motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.preloader{display:none}[data-reveal]{opacity:1;transform:none}</style></noscript>
+</head>
+
+<body id="top">
+
+<!-- SVG-иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym-horseshoe" viewBox="0 0 100 100">
+      <path d="M24 88 C 6 58 18 16 50 16 C 82 16 94 58 76 88" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="22" cy="72" r="3" fill="currentColor"/><circle cx="18" cy="49" r="3" fill="currentColor"/>
+      <circle cx="29" cy="28" r="3" fill="currentColor"/><circle cx="71" cy="28" r="3" fill="currentColor"/>
+      <circle cx="82" cy="49" r="3" fill="currentColor"/><circle cx="78" cy="72" r="3" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ПРЕЛОАДЕР -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__mono">Н</div>
+  <div class="preloader__bar"><span></span></div>
+  <div class="preloader__caption">Наталья · конный спорт</div>
+</div>
+
+<!-- ПРОГРЕСС И КУРСОР -->
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ШАПКА -->
+<header class="header" id="header">
+  <div class="header__container">
+    <a class="header__logo" href="#top">
+      <svg viewBox="0 0 100 100" fill="none"><use href="#sym-horseshoe"/></svg>
+      <span>Наталья<small>конный спорт · тренер</small></span>
+    </a>
+    <button class="header__burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header__nav" id="mainNav">
+      <ul class="header__list">
+        <li><a class="header__link" href="#about">Обо мне</a></li>
+        <li><a class="header__link" href="#services">Услуги</a></li>
+        <li><a class="header__link" href="#achievements">Достижения</a></li>
+        <li><a class="header__link" href="#route">Путь</a></li>
+        <li><a class="header__link" href="#tech">Методики</a></li>
+        <li><a class="header__link header__link--btn" href="#contact" data-topic="Знакомство и первая тренировка">Связаться</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="hero">
+  <span class="bg-word" aria-hidden="true">доверие</span>
+
+  <div class="hero__content">
+    <span class="hero__eyebrow">Конный спорт · Выездка · Конкур · Троеборье</span>
+    <h1 class="hero__title">
+      Привет! Я Наталья
+      <span class="hero__title-line">— тренер по конному спорту</span>
+    </h1>
+    <p class="hero__subtitle">Помогаю всадникам и лошадям найти общий язык.</p>
+    <p class="hero__text">
+      Провожу индивидуальные тренировки, готовлю к соревнованиям и работаю
+      с молодыми лошадьми. Индивидуальный подход к каждому всаднику и каждой лошади.
+    </p>
+    <div class="hero__facts">
+      <span class="chip">🏇 Индивидуальные тренировки</span>
+      <span class="chip">🏆 Подготовка к стартам</span>
+      <span class="chip">🌱 Мягкие методики</span>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--cream" href="#contact" data-topic="Знакомство и первая тренировка">Связаться со мной</a>
+      <a class="btn btn--ghost" href="#services">Узнать об услугах ↓</a>
+    </div>
+  </div>
+
+  <div class="hero__media">
+    <div class="hero__arch" aria-hidden="true"></div>
+    <div class="hero__tilt" id="heroTilt">
+      <!-- ФОТО: главный портрет -->
+      <div class="hero__photo">
+        <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+        <img src="IMG.jpg" alt="Наталья — тренер по конному спорту" onerror="this.style.display='none'">
+        <span class="hero__shine" aria-hidden="true"></span>
+      </div>
+      <div class="hero__badge-float"><span class="hero__badge-dot"></span>Тренировки · выездка / конкур</div>
+
+      <!-- Вращающаяся печать -->
+      <svg class="stamp" viewBox="0 0 118 118" aria-hidden="true">
+        <defs><path id="stampCircle" d="M59 59 m -44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <circle class="stamp__core" cx="59" cy="59" r="30"/>
+        <g transform="translate(47 47) scale(.24)" style="color:#C9A227"><use href="#sym-horseshoe"/></g>
+        <text><textPath href="#stampCircle">конный спорт · тренер · наталья · конный спорт ·</textPath></text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero__scroll-hint" aria-hidden="true">Листайте вниз <span></span></div>
+
+  <!-- Дорожка с барьерами и скачущий всадник -->
+  <div class="hero__track" id="heroTrack" aria-hidden="true">
+    <div class="hero__ground"></div>
+    <div class="obstacle obstacle--vertical" style="left:15%">
+      <span class="obstacle__post"></span>
+      <span class="obstacle__rails"><span></span><span></span></span>
+      <span class="obstacle__post"></span>
+    </div>
+    <div class="obstacle obstacle--oxer" style="left:40%">
+      <span class="obstacle__post obstacle__post--back"></span>
+      <span class="obstacle__rails obstacle__rails--back"><span></span><span></span></span>
+      <span class="obstacle__post"></span>
+      <span class="obstacle__rails"><span></span></span>
+      <span class="obstacle__bush"></span>
+    </div>
+    <div class="obstacle obstacle--wall" style="left:64%"></div>
+    <div class="obstacle obstacle--vertical" style="left:86%">
+      <span class="obstacle__post"></span>
+      <span class="obstacle__rails"><span></span><span></span></span>
+      <span class="obstacle__post"></span>
+    </div>
+    <div class="rider-runner" id="riderRunner">
+      <div class="rider-runner__jump" id="riderJump">
+        <div class="rider-runner__pitch" id="riderPitch">
+          <svg class="horse-svg" viewBox="0 0 112 82" aria-hidden="true">
+            <g class="leg leg--back-far"><rect x="25" y="46" width="6" height="28" rx="3" fill="#2A1D11"/></g>
+            <g class="leg leg--front-far"><rect x="62" y="46" width="6" height="28" rx="3" fill="#2A1D11"/></g>
+            <path class="horse-tail" d="M21 30 C 9 34 3 45 6 58 C 9 49 14 42 23 38 Z" fill="#241811"/>
+            <ellipse cx="48" cy="38" rx="30" ry="16" fill="#3A2A1C"/>
+            <path d="M63 30 C 69 16 77 9 87 8 L 95 16 C 89 26 81 34 71 42 Z" fill="#3A2A1C"/>
+            <path d="M84 6 C 90 3 97 5 101 10 L 106 18 C 101 22 94 22 89 19 C 86 15 83 10 84 6 Z" fill="#3A2A1C"/>
+            <path d="M87 6 L 89 -2 L 94 4 Z" fill="#3A2A1C"/>
+            <path d="M64 29 C 70 17 78 10 86 8 C 82 14 76 22 72 32 Z" fill="#241811"/>
+            <path d="M64 22 C 74 20 83 18 90 16" stroke="#171310" stroke-width="1.6" fill="none"/>
+            <path d="M45 24 L 49 7 C 51 4 55 4 56 7 L 53 24 Z" fill="#22371F"/>
+            <circle cx="53" cy="4" r="4.2" fill="#171310"/>
+            <path d="M51 10 C 57 12 61 16 65 21 L 62 24 C 58 19 54 16 50 14 Z" fill="#22371F"/>
+            <path d="M46 23 C 45 30 45 36 47 41 L 51 41 C 50 35 51 29 52 23 Z" fill="#171310"/>
+            <g class="leg leg--back-near"><rect x="28" y="48" width="6.5" height="27" rx="3" fill="#3A2A1C"/><rect x="28" y="71" width="6.5" height="5" rx="2" fill="#1E150C"/></g>
+            <g class="leg leg--front-near"><rect x="65" y="48" width="6.5" height="27" rx="3" fill="#3A2A1C"/><rect x="65" y="71" width="6.5" height="5" rx="2" fill="#1E150C"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФРИЗ -->
+<div class="frieze" aria-hidden="true">
+  <div class="frieze__track">
+    <div class="frieze__group">
+      <span class="frieze__item">Выездка</span><span class="frieze__item">Конкур</span>
+      <span class="frieze__item">Троеборье</span><span class="frieze__item">Посадка</span>
+      <span class="frieze__item">Баланс</span><span class="frieze__item">Доверие</span>
+      <span class="frieze__item">Тактика</span><span class="frieze__item">Безопасность</span>
+    </div>
+    <div class="frieze__group">
+      <span class="frieze__item">Выездка</span><span class="frieze__item">Конкур</span>
+      <span class="frieze__item">Троеборье</span><span class="frieze__item">Посадка</span>
+      <span class="frieze__item">Баланс</span><span class="frieze__item">Доверие</span>
+      <span class="frieze__item">Тактика</span><span class="frieze__item">Безопасность</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ОБО МНЕ
+============================================================ -->
+<section class="section about" id="about">
+  <span class="bg-word" aria-hidden="true">знакомство</span>
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-eyebrow section-eyebrow--line">Обо мне</span>
+      <h2 class="section-title">Каждая тренировка — <em>маленькая история доверия</em></h2>
+    </div>
+
+    <div class="about__grid">
+      <div data-reveal>
+        <blockquote class="about__quote">
+          «Лошадь слышит не команду, а намерение. Поэтому мы учимся говорить тихо — и быть услышанными».
+          <small>— Наталья, тренер</small>
+        </blockquote>
+        <p class="about__text">
+          Я провожу индивидуальные тренировки, готовлю всадников к соревнованиям
+          и бережно работаю с молодыми лошадьми. Индивидуальный подход для меня —
+          не красивая фраза, а конкретный план под конкретного всадника и конкретную
+          лошадь: цели, темп, нагрузка.
+        </p>
+        <p class="about__text">
+          Моя цель — чтобы каждая встреча с лошадью была понятной, безопасной
+          и в радость. Тогда результат приходит сам.
+        </p>
+        <div class="about__principles">
+          <span class="chip">Без принуждения</span>
+          <span class="chip">От простого к сложному</span>
+          <span class="chip">Всадник + лошадь = пара</span>
+          <span class="chip">Безопасность прежде всего</span>
+        </div>
+      </div>
+
+      <div class="vitrines">
+        <div class="vitrine" data-reveal>
+          <div class="vitrine__num"><span data-count="4">0</span></div>
+          <div class="vitrine__label">лошади подготовлены к стартам
+            <small>от первой работы до уверенных турниров</small>
+          </div>
+        </div>
+        <div class="vitrine" data-reveal>
+          <div class="vitrine__num"><span data-count="3">0</span></div>
+          <div class="vitrine__label">дисциплины в работе
+            <small>выездка · конкур · троеборье</small>
+          </div>
+        </div>
+        <div class="vitrine" data-reveal>
+          <div class="vitrine__num"><span data-count="2">0</span></div>
+          <div class="vitrine__label">первых разряда
+            <small>по выездке и конкуру</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     УСЛУГИ
+============================================================ -->
+<section class="section services" id="services">
+  <span class="bg-word" aria-hidden="true">услуги</span>
+  <div class="wrap">
+    <div class="services__header">
+      <div class="services__heading-group section-head" data-reveal style="margin-bottom:0">
+        <span class="section-eyebrow section-eyebrow--line">Форматы работы · Тренировки</span>
+        <h2 class="section-title">Мои услуги — <em>выберите своё направление</em></h2>
+        <p class="section-subtitle">Что я могу предложить вам и вашей лошади</p>
+      </div>
+      <div class="quiz-box" data-reveal>
+        <div class="quiz-box__top">
+          <span class="quiz-box__title">Выберите интересующее вас направление</span>
+          <button class="quiz-reset" id="quizResetBtn" type="button" hidden>Сбросить выбор</button>
+        </div>
+        <div class="quiz-bar">
+          <button class="quiz-pill" type="button" data-target="training"><span class="quiz-pill__num">01</span>Посадка и база</button>
+          <button class="quiz-pill" type="button" data-target="competition"><span class="quiz-pill__num">02</span>Выход на старт</button>
+          <button class="quiz-pill" type="button" data-target="young"><span class="quiz-pill__num">03</span>Молодая лошадь</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-hint" id="quizHint" hidden data-reveal>
+      <span id="quizHintText"></span>
+      <a href="#contact" class="quiz-hint__link" id="quizHintLink" data-topic="">Записаться на консультацию →</a>
+    </div>
+
+    <div class="services__grid">
+      <article class="service-card" data-category="training" data-reveal>
+        <span class="service-card__badge">Тренинг</span>
+        <h3 class="service-card__title">Индивидуальные тренировки</h3>
+        <p class="service-card__text">
+          Персональные занятия по выездке и конкуру. Разбор техники,
+          работа над посадкой и управлением.
+        </p>
+        <ul class="service-card__tags"><li>Выездка</li><li>Конкур</li><li>Посадка</li></ul>
+        <a class="service-card__cta" href="#contact" data-topic="Индивидуальные тренировки (посадка и база)">Записаться на занятие <span>→</span></a>
+      </article>
+
+      <article class="service-card" data-category="competition" data-reveal>
+        <span class="service-card__badge">Соревнования</span>
+        <h3 class="service-card__title">Подготовка к стартам</h3>
+        <p class="service-card__text">
+          План подготовки к соревнованиям, тактика прохождения маршрутов,
+          психологическая поддержка всадника.
+        </p>
+        <ul class="service-card__tags"><li>Маршруты</li><li>Тактика</li><li>Ментальная подготовка</li></ul>
+        <a class="service-card__cta" href="#contact" data-topic="Подготовка к стартам">Записаться на занятие <span>→</span></a>
+      </article>
+
+      <article class="service-card" data-category="young" data-reveal>
+        <span class="service-card__badge">Молодые лошади</span>
+        <h3 class="service-card__title">Работа с молодой лошадью</h3>
+        <p class="service-card__text">
+          Заездка, работа в руках, развитие баланса и доверия.
+          Мягкие методики без принуждения.
+        </p>
+        <ul class="service-card__tags"><li>Заездка</li><li>Доверие</li><li>Баланс</li></ul>
+        <a class="service-card__cta" href="#contact" data-topic="Работа с молодой лошадью">Записаться на занятие <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ДОСТИЖЕНИЯ
+============================================================ -->
+<section class="section achievements" id="achievements">
+  <span class="bg-word" aria-hidden="true">гордость</span>
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="section-eyebrow section-eyebrow--light section-eyebrow--line">Опыт · Разряды · Старты</span>
+      <h2 class="section-title section-title--light">Мои <em>достижения</em></h2>
+      <p class="section-subtitle section-subtitle--light">
+        Результаты, которыми я горжусь, и опыт, который помогает находить подход
+        к каждому всаднику и каждой лошади.
+      </p>
+    </div>
+
+    <div class="achievements__grid">
+      <!-- ФОТО: img/achievement-1.jpg -->
+      <article class="achievement-card" data-reveal>
+        <div class="achievement-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="dost1.jpeg" alt="Четыре подготовленные лошади" onerror="this.style.display='none'">
+          <span class="achievement-card__stat">04</span>
+        </div>
+        <div class="achievement-card__body">
+          <h3 class="achievement-card__title">4 подготовленные лошади</h3>
+          <p class="achievement-card__text">Подготовила четырёх лошадей к соревнованиям по выездке, конкуру и троеборью — от начальной работы до уверенных стартов на турнирах.</p>
+          <a class="achievement-card__btn" href="#contact" data-topic="Подготовка лошади к соревнованиям">Подробнее</a>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/achievement-2.jpg -->
+      <article class="achievement-card" data-reveal>
+        <div class="achievement-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="dost2.jpeg" alt="Выездка, первый разряд" onerror="this.style.display='none'">
+          <span class="achievement-card__stat">I разряд</span>
+        </div>
+        <div class="achievement-card__body">
+          <h3 class="achievement-card__title">1 разряд по выездке</h3>
+          <p class="achievement-card__text">Выполнила норматив первого разряда по выездке. Продолжаю совершенствовать технику и передаю опыт ученикам — от посадки до сложных элементов.</p>
+          <a class="achievement-card__btn" href="#contact" data-topic="Тренировки по выездке">Подробнее</a>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/achievement-3.jpg -->
+      <article class="achievement-card" data-reveal>
+        <div class="achievement-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="dost3.jpeg" alt="Конкур, первый разряд" onerror="this.style.display='none'">
+          <span class="achievement-card__stat">I разряд</span>
+        </div>
+        <div class="achievement-card__body">
+          <h3 class="achievement-card__title">1 разряд по конкуру</h3>
+          <p class="achievement-card__text">Имею первый разряд по конкуру. Работаю над тактикой прохождения маршрутов и помогаю всадникам готовиться к соревнованиям разного уровня.</p>
+          <a class="achievement-card__btn" href="#contact" data-topic="Тренировки по конкуру">Подробнее</a>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/achievement-4.jpg -->
+      <article class="achievement-card" data-reveal>
+        <div class="achievement-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="dost4.jpeg" alt="Троеборье" onerror="this.style.display='none'">
+          <span class="achievement-card__stat">3 в 1</span>
+        </div>
+        <div class="achievement-card__body">
+          <h3 class="achievement-card__title">Троеборье</h3>
+          <p class="achievement-card__text">Опыт выступлений и подготовки в троеборье: выездка, кросс и конкур. Комплексная работа над выносливостью, балансом и доверием между всадником и лошадью.</p>
+          <a class="achievement-card__btn" href="#contact" data-topic="Подготовка по троеборью">Подробнее</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ПУТЬ ВСАДНИКА
+============================================================ -->
+<section class="section route" id="route">
+  <span class="bg-word" aria-hidden="true">маршрут</span>
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="section-eyebrow section-eyebrow--line">Мой подход</span>
+      <h2 class="section-title">Путь всадника: <em>от знакомства до старта</em></h2>
+      <p class="section-subtitle">Как проходит наша работа — листайте, маршрут нарисует себя сам</p>
+    </div>
+
+    <svg class="route__svg" viewBox="0 0 1200 300" aria-hidden="true">
+      <text class="route__label" x="90" y="86">старт</text>
+      <text class="route__label" x="1110" y="86">финиш</text>
+      <path class="route__path-base" d="M90 150 C 190 40 330 40 430 150 C 530 260 670 260 770 150 C 870 40 1010 40 1110 150"/>
+      <path class="route__path" id="routePath" d="M90 150 C 190 40 330 40 430 150 C 530 260 670 260 770 150 C 870 40 1010 40 1110 150"/>
+      <g class="station" data-x="90" transform="translate(90 150)"><circle r="30"/><text y="8">1</text></g>
+      <g class="station" data-x="430" transform="translate(430 150)"><circle r="30"/><text y="8">2</text></g>
+      <g class="station" data-x="770" transform="translate(770 150)"><circle r="30"/><text y="8">3</text></g>
+      <g class="station" data-x="1110" transform="translate(1110 150)"><circle r="30"/><text y="8">4</text></g>
+      <g id="routeMarker">
+        <path d="M-9 8 C -16 -3 -9 -14 0 -14 C 9 -14 16 -3 9 8" fill="none" stroke="#C9A227" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <div class="route__cards">
+      <div class="route__card" data-step="1" data-x="90" data-reveal>
+        <h3>Знакомство и цели</h3>
+        <p>Встречаемся, смотрю посадку и уровень, слушаю вашу историю. Формулируем цель: от уверенного шага до первого старта.</p>
+      </div>
+      <div class="route__card" data-step="2" data-x="430" data-reveal>
+        <h3>База и баланс</h3>
+        <p>Ставим посадку, контакт и средства управления. Лошадь учится доверять, всадник — слышать.</p>
+      </div>
+      <div class="route__card" data-step="3" data-x="770" data-reveal>
+        <h3>Техника и тактика</h3>
+        <p>Элементы выездки, маршруты конкура, темп и дистанции. Сложность растёт только когда готовы оба.</p>
+      </div>
+      <div class="route__card" data-step="4" data-x="1110" data-reveal>
+        <h3>Выход на старт</h3>
+        <p>План турнира, разминка, поддержка у боевого поля. Первый старт — как праздник, а не экзамен.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     МЕТОДИКИ
+============================================================ -->
+<section class="section tech" id="tech">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="section-eyebrow section-eyebrow--line">Методики · Подходы</span>
+      <h2 class="section-title">Технологии, которыми я владею — <em>инструменты тренера</em></h2>
+      <p class="section-subtitle">Инструменты и подходы, которые помогают мне делать тренировки понятными, безопасными и результативными</p>
+    </div>
+
+    <div class="tech__grid">
+      <!-- ФОТО: img/tech-1.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="R.jpeg" alt="Выездка" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Баланс и гармония</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Выездка</h3>
+          <p class="tech-card__text">Работа над посадкой, средствами управления и элементами от базовых до сложных. Готовлю всадника и лошадь к уверенному выступлению.</p>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/tech-2.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="маршрут.jpg" alt="Конкур" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Тактика и расчёт</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Конкур</h3>
+          <p class="tech-card__text">Тактика прохождения маршрутов, расчёт темпа и дистанций, психологическая устойчивость на старте. От учебных клавиш до соревнований.</p>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/tech-3.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="выносливость.jpeg" alt="Троеборье" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Выносливость</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Троеборье</h3>
+          <p class="tech-card__text">Комплексная подготовка: выездка, кросс и конкур. Развиваю выносливость, баланс и доверие между всадником и лошадью.</p>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/tech-4.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="gymco.jpg" alt="Молодые лошади" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Мягкая работа</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Молодые лошади</h3>
+          <p class="tech-card__text">Заездка, работа в руках, мягкие методики без принуждения. Закладываю базу доверия и правильные двигательные привычки.</p>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/tech-5.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="подход.jpg" alt="Индивидуальный подход" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Персональный план</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Индивидуальный подход</h3>
+          <p class="tech-card__text">План тренировок под конкретного всадника и лошадь: цели, темп, нагрузка. Учитываю опыт, характер и физические возможности.</p>
+        </div>
+      </article>
+
+      <!-- ФОТО: img/tech-6.jpg -->
+      <article class="tech-card" data-reveal>
+        <div class="tech-card__media media">
+          <span class="media__ph"><svg><use href="#sym-horseshoe"/></svg></span>
+          <img src="разминка.jpg" alt="Безопасность" onerror="this.style.display='none'">
+          <span class="tech-card__tag">Контроль и защита</span>
+        </div>
+        <div class="tech-card__body">
+          <h3 class="tech-card__title">Безопасность</h3>
+          <p class="tech-card__text">Разминка, проверка амуниции, правила поведения рядом с лошадью. Безопасность — основа продуктивной и спокойной тренировки.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     КОНТАКТЫ
+============================================================ -->
+<section class="section contacts" id="contacts">
+  <span class="bg-word" aria-hidden="true">контакты</span>
+  <div class="wrap">
+    <div class="contacts__grid">
+      <div class="section-head" data-reveal style="margin-bottom:0">
+        <span class="section-eyebrow section-eyebrow--line">Контакты</span>
+        <h2 class="section-title">Приходите на свою <em>первую тренировку</em></h2>
+        <p class="section-subtitle" style="margin-bottom:22px">
+          Расскажите о себе и своей лошади — подберу формат: выездка, конкур,
+          работа с молодой лошадью или подготовка к старту.
+        </p>
+        <a class="btn btn--gold" href="#contact" data-topic="Запись на первую тренировку">Записаться на тренировку</a>
+      </div>
+
+      <div class="contact-card" data-reveal>
+        <div class="contact-card__head">
+          <span class="contact-card__title">Мои контакты</span>
+          <span class="contact-card__note-top">Отвечаю лично</span>
+        </div>
+        <ul class="contact-list">
+          <li class="contact-list__item">
+            <span class="contact-list__label">📧 Почта</span>
+            <span class="contact-list__row">
+              <a class="contact-list__value" href="mailto:natalie@example.com">natalie@example.com</a>
+              <button class="copy-btn" type="button" data-copy="natalie@example.com">Копировать</button>
+            </span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__label">📱 Телефон</span>
+            <span class="contact-list__row">
+              <a class="contact-list__value" href="tel:+375291234567">+375 (29) 123-45-67</a>
+              <button class="copy-btn" type="button" data-copy="+375 (29) 123-45-67">Копировать</button>
+            </span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__label">✈️ Telegram</span>
+            <span class="contact-list__row">
+              <a class="contact-list__value" href="https://t.me/natalie_equine" target="_blank" rel="noopener">@natalie_equine</a>
+              <button class="copy-btn" type="button" data-copy="@natalie_equine">Копировать</button>
+            </span>
+          </li>
+        </ul>
+        <p class="contact-card__note">Обычно отвечаю в течение дня. Лошади приветствуются 🐴</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a class="footer__logo" href="#top">
+        <svg viewBox="0 0 100 100" fill="none"><use href="#sym-horseshoe"/></svg>
+        Наталья
+      </a>
+      <p class="footer__tagline">Тренировки, в которых лошадь — партнёр, а не снаряд.</p>
+    </div>
+    <div>
+      <div class="footer__h">Навигация</div>
+      <ul class="footer__list">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#achievements">Достижения</a></li>
+        <li><a href="#route">Путь всадника</a></li>
+        <li><a href="#tech">Методики</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__h">Связь</div>
+      <ul class="footer__list">
+        <li><a href="mailto:natalie@example.com">natalie@example.com</a></li>
+        <li><a href="tel:+375291234567">+375 (29) 123-45-67</a></li>
+        <li><a href="https://t.me/natalie_equine" target="_blank" rel="noopener">Telegram: @natalie_equine</a></li>
+        <li><a href="#contact" data-topic="Вопрос через сайт">Написать мне →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="year">2026</span> Наталья · тренер по конному спорту</span>
+    <span>Сделано с любовью к лошадям 🐎</span>
+    <a class="footer__top" href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+     МОДАЛЬНОЕ ОКНО
+============================================================ -->
+<div class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal__overlay"></div>
+  <div class="modal__window">
+    <a class="modal__close" href="#top" aria-label="Закрыть">×</a>
+    <h2 class="modal__title" id="modalTitle">Связаться со мной</h2>
+    <p class="modal__subtitle">Давайте обсудим ваши цели и подберём программу тренировок.</p>
+    <div class="modal__topic-box" id="modalTopicBox" hidden>
+      Интересующее направление:
+      <strong id="modalTopicText"></strong>
+    </div>
+    <ul class="contact-list">
+      <li class="contact-list__item">
+        <span class="contact-list__label">📧 Почта</span>
+        <span class="contact-list__row">
+          <a class="contact-list__value" href="mailto:natalie@example.com">natalie@example.com</a>
+          <button class="copy-btn" type="button" data-copy="natalie@example.com">Копировать</button>
+        </span>
+      </li>
+      <li class="contact-list__item">
+        <span class="contact-list__label">📱 Телефон</span>
+        <span class="contact-list__row">
+          <a class="contact-list__value" href="tel:+375291234567">+375 (29) 123-45-67</a>
+          <button class="copy-btn" type="button" data-copy="+375 (29) 123-45-67">Копировать</button>
+        </span>
+      </li>
+      <li class="contact-list__item">
+        <span class="contact-list__label">✈️ Telegram</span>
+        <span class="contact-list__row">
+          <a class="contact-list__value" href="https://t.me/natalie_equine" target="_blank" rel="noopener">@natalie_equine</a>
+          <button class="copy-btn" type="button" data-copy="@natalie_equine">Копировать</button>
+        </span>
+      </li>
+    </ul>
+    <a class="btn btn--green modal__btn" href="#top">Понятно, закрыть</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* 0. ПРЕЛОАДЕР */
+  const preloader = document.getElementById('preloader');
+  let preloaderDone = false;
+  function hidePreloader(){
+    if (preloaderDone || !preloader) return;
+    preloaderDone = true;
+    preloader.classList.add('is-done');
+    setTimeout(() => preloader.remove(), 800);
+  }
+  window.addEventListener('load', () => setTimeout(hidePreloader, 500));
+  setTimeout(hidePreloader, 1800);
+
+  /* 1. ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ И СЧЁТЧИКИ */
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const siblings = el.parentElement
+        ? Array.from(el.parentElement.children).filter(c => c.hasAttribute('data-reveal'))
+        : [];
+      const index = siblings.indexOf(el);
+      if (index > 0) el.style.transitionDelay = `${Math.min(index * 90, 360)}ms`;
+      el.classList.add('is-visible');
+      el.querySelectorAll('[data-count]').forEach(c => animateCounter(c));
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+
+  function animateCounter(el){
+    const target = Number(el.dataset.count || 0);
+    if (reducedMotion) { el.textContent = target; return; }
+    const t0 = performance.now(), dur = 900;
+    (function tick(now){
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* 2. НАКЛОН ГЛАВНОГО ФОТО ПРИ ДВИЖЕНИИ МЫШИ */
+  const heroTilt = document.getElementById('heroTilt');
+  if (heroTilt && finePointer && !reducedMotion) {
+    heroTilt.addEventListener('mousemove', (e) => {
+      const rect = heroTilt.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroTilt.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    heroTilt.addEventListener('mouseleave', () => {
+      heroTilt.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  /* 3. ВЫБОР НАПРАВЛЕНИЯ В УСЛУГАХ */
+  const pills = document.querySelectorAll('.quiz-pill');
+  const resetQuizBtn = document.getElementById('quizResetBtn');
+  const serviceCards = document.querySelectorAll('.service-card');
+  const quizHint = document.getElementById('quizHint');
+  const quizHintText = document.getElementById('quizHintText');
+  const quizHintLink = document.getElementById('quizHintLink');
+  const recommendations = {
+    training: {
+      text: 'Вариант 01 — Посадка и база: выстроим независимую посадку, мягкий контакт и понимание средств управления.',
+      topic: 'Индивидуальные тренировки (посадка и база)'
+    },
+    competition: {
+      text: 'Вариант 02 — Выход на старт: разберём маршруты, темп, тактику и психологический настрой перед выездом.',
+      topic: 'Подготовка к стартам'
+    },
+    young: {
+      text: 'Вариант 03 — Молодая лошадь: бережная гимнастика, работа в руках и укрепление доверия без форсирования.',
+      topic: 'Работа с молодой лошадью'
+    }
+  };
+  function clearQuizSelection(){
+    pills.forEach((b) => b.classList.remove('is-active'));
+    serviceCards.forEach((c) => c.classList.remove('is-highlighted','is-dimmed'));
+    if (quizHint) quizHint.hidden = true;
+    if (resetQuizBtn) resetQuizBtn.hidden = true;
+  }
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      if (pill.classList.contains('is-active')) { clearQuizSelection(); return; }
+      pills.forEach((b) => b.classList.remove('is-active'));
+      pill.classList.add('is-active');
+      const target = pill.dataset.target;
+      serviceCards.forEach((card) => {
+        card.classList.remove('is-highlighted','is-dimmed');
+        card.classList.add(card.dataset.category === target ? 'is-highlighted' : 'is-dimmed');
+      });
+      const info = recommendations[target];
+      if (info && quizHint && quizHintText && quizHintLink) {
+        quizHintText.textContent = info.text;
+        quizHintLink.dataset.topic = info.topic;
+        quizHint.hidden = false;
+      }
+      if (resetQuizBtn) resetQuizBtn.hidden = false;
+    });
+  });
+  if (resetQuizBtn) resetQuizBtn.addEventListener('click', clearQuizSelection);
+
+  /* 4. МОДАЛЬНОЕ ОКНО + КОПИРОВАНИЕ + TOAST */
+  const modal = document.getElementById('contact');
+  const modalTopicBox = document.getElementById('modalTopicBox');
+  const modalTopicText = document.getElementById('modalTopicText');
+  function openModal(topic){
+    if (!modal) return;
+    if (topic && modalTopicBox && modalTopicText) {
+      modalTopicText.textContent = topic;
+      modalTopicBox.hidden = false;
+    } else if (modalTopicBox) {
+      modalTopicBox.hidden = true;
+    }
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    if (window.location.hash === '#contact') {
+      history.replaceState(null,'',window.location.pathname + window.location.search);
+    }
+  }
+  document.querySelectorAll('[data-topic]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(link.dataset.topic);
+    });
+  });
+  if (modal) {
+    modal.querySelectorAll('.modal__overlay, .modal__close, .modal__btn').forEach((closer) => {
+      closer.addEventListener('click', (e) => { e.preventDefault(); closeModal(); });
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) closeModal();
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(message){
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+  }
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(value); showToast(`Скопировано: ${value}`); }
+      catch { showToast(`Контакт: ${value}`); }
+    });
+  });
+
+  /* 5. ВСАДНИК, СКАЧУЩИЙ ЧЕРЕЗ БАРЬЕРЫ ВНИЗУ HERO */
+  const heroTrack = document.getElementById('heroTrack');
+  const riderRunner = document.getElementById('riderRunner');
+  const riderJump = document.getElementById('riderJump');
+  const riderPitch = document.getElementById('riderPitch');
+  if (heroTrack && riderRunner && riderJump && riderPitch && !reducedMotion) {
+    const obstacles = Array.from(heroTrack.querySelectorAll('.obstacle'));
+    const speed = 95;
+    let posX = -120, lastTime = performance.now();
+    function animateHorse(now){
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const trackWidth = heroTrack.offsetWidth;
+      posX += speed * dt;
+      if (posX > trackWidth + 130) posX = -120;
+      const horseCenter = posX + 56;
+      let jumpOffset = 0;
+      let pitchAngle = Math.sin(now * 0.0096) * 2.5;
+      let isJumping = false;
+      for (const obs of obstacles) {
+        const obsCenter = obs.offsetLeft;
+        const jumpSpan = 88;
+        const dist = horseCenter - obsCenter;
+        if (Math.abs(dist) < jumpSpan) {
+          isJumping = true;
+          const t = (dist + jumpSpan) / (jumpSpan * 2);
+          const arc = Math.sin(t * Math.PI);
+          jumpOffset = -arc * (obs.offsetHeight + 24);
+          pitchAngle = -Math.cos(t * Math.PI) * 20;
+          break;
+        }
+      }
+      riderRunner.classList.toggle('is-jumping', isJumping);
+      riderRunner.style.transform = `translate3d(${posX}px, 0, 0)`;
+      riderJump.style.transform = `translate3d(0, ${jumpOffset}px, 0)`;
+      riderPitch.style.transform = `rotate(${pitchAngle}deg)`;
+      requestAnimationFrame(animateHorse);
+    }
+    requestAnimationFrame(animateHorse);
+  }
+
+  /* 6. ПУТЬ ВСАДНИКА (рисуется при скролле) */
+  const routeSection = document.getElementById('route');
+  const routePath = document.getElementById('routePath');
+  const routeMarker = document.getElementById('routeMarker');
+  const stations = Array.from(document.querySelectorAll('.station'));
+  const routeCards = Array.from(document.querySelectorAll('.route__card'));
+  let routeLen = 0;
+  function measureRoute(){
+    if (!routePath) return;
+    routeLen = routePath.getTotalLength();
+    routePath.style.strokeDasharray = routeLen;
+    routePath.style.strokeDashoffset = routeLen;
+  }
+  measureRoute();
+  function updateRoute(){
+    if (!routeSection || !routePath || !routeLen) return;
+    if (routePath.closest('svg').offsetParent === null) return;
+    const rect = routeSection.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / (rect.height * 0.9)));
+    routePath.style.strokeDashoffset = routeLen * (1 - p);
+    const pt = routePath.getPointAtLength(routeLen * p);
+    if (routeMarker) routeMarker.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    stations.forEach((st) => st.classList.toggle('is-passed', pt.x >= Number(st.dataset.x) - 8));
+    routeCards.forEach((c) => c.classList.toggle('is-passed', pt.x >= Number(c.dataset.x) - 8));
+  }
+
+  /* 7. СКРОЛЛ: прогресс, шапка, маршрут */
+  const progressBar = document.getElementById('progressBar');
+  const header = document.getElementById('header');
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      if (progressBar) progressBar.style.width = (p * 100) + '%';
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 40);
+      updateRoute();
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { measureRoute(); onScroll(); });
+  onScroll();
+
+  /* 8. БУРГЕР-МЕНЮ */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  const navLinks = document.querySelectorAll('.header__link');
+  function toggleMenu(){
+    const isOpen = mainNav.classList.contains('is-open');
+    mainNav.classList.toggle('is-open');
+    burgerBtn.classList.toggle('is-active');
+    burgerBtn.setAttribute('aria-expanded', String(!isOpen));
+  }
+  function closeMenu(){
+    mainNav.classList.remove('is-open');
+    burgerBtn.classList.remove('is-active');
+    burgerBtn.setAttribute('aria-expanded','false');
+  }
+  if (burgerBtn && mainNav) burgerBtn.addEventListener('click', toggleMenu);
+  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', (e) => {
+    if (mainNav && mainNav.classList.contains('is-open')
+        && !mainNav.contains(e.target) && !burgerBtn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  /* 9. КАСТОМНЫЙ КУРСОР (только десктоп) */
+  if (finePointer && !reducedMotion) {
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    if (dot && ring) {
+      document.body.classList.add('has-cursor');
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+      (function follow(){
+        rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+        requestAnimationFrame(follow);
+      })();
+      document.addEventListener('mouseover', (e) => {
+        document.body.classList.toggle('is-cursor-hover',
+          !!e.target.closest('a, button, .quiz-pill'));
+      });
+    }
+  }
+
+  /* 10. МЕЛОЧИ */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
